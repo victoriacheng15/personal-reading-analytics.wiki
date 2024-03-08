@@ -74,7 +74,7 @@ cd your_path/articles-extractor
 
 docker compose up && docker logs extractor > log_articles.txt &&  docker compose down
 ```
-The logging is optional, if you do not want the log file, you can replace the last line to `docker compose up &&  docker compose down`
+The logging is optional, if you do not want the log file, you can replace the last line with `docker compose up &&  docker compose down`
 
 ### Cron Schedule
 
@@ -84,6 +84,6 @@ Let's say you would like to run the app at 9 am every day, the cron looks like `
 
 - Type `crontab -e`
 - If it promotes which editor to use, pick `nano` or your choice
-- Scroll down all the way to bottom
-- Type `0 9 * * * your_path/articles_extractor.sh`\
+- Scroll down all the way to the bottom
+- Type `0 9 * * * your_path/articles_extractor.sh`
 - `ctrl + o` -> `enter` -> `ctrl + x`
