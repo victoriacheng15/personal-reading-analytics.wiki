@@ -72,9 +72,24 @@ You can put the app on the Raspberry Pi or your main machine.
 
 cd your_path/articles-extractor
 
-docker compose up && docker logs extractor > log_articles.txt &&  docker compose down
+docker compose up
+
+# I save the log in Documents folder
+docker logs extractor > log_articles.txt
+
+docker compose down
 ```
-The logging is optional, if you do not want the log file, you can replace the last line with `docker compose up &&  docker compose down`
+The logging is optional, if you do not want the log file:
+
+```bash
+#!/bin/bash
+
+cd your_path/articles-extractor
+
+docker compose up
+
+docker compose down
+```
 
 ### Cron Schedule
 
