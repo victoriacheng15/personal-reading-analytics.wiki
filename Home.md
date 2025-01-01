@@ -1,6 +1,11 @@
 # Welcome to the articles-extractor wiki!
 
-Currently, the app can extract articles from freeCodeCamp and Substack. I may add other sites in the future.
+The app is currently capable of extracting articles from:
+- freeCodeCamp
+- Substack
+- GitHub
+
+I may expand support to include additional sites.
 
 ## Getting started
 
@@ -18,10 +23,22 @@ Check out the guide from [Python quickstart by Google](https://developers.google
 
 ### credentials.json
 
-Once you get the Google Sheet API, you need to get the credentials from Google, rename the JSON file to `credentials.json`, and move the file to the root directory. If you are to use a different name than `credentials.json`, you would need to update the file name in `config/setup_google_sheet.py` 
+Once you get the Google Sheet API, you must get the credentials from Google, rename the JSON file to `credentials.json`, and move the file to the root directory. If you are to use a different name than `credentials.json`, you would need to update the file name for the `get_creds` function in `utils/sheet.py` 
+
+### Add your list of providers in Google Sheet
+
+Create a new worksheet and name the sheet `providers`
+
+Example of the table:
+| name | element | url |
+|-----| ----| ----|
+| freecodecamp | article | https://www.freecodecamp.org/news/|
+| substack | pencraft pc-display-flex pc-flexDirection-column pc-gap-4 | `the archive blog link` |
+| substack | pencraft pc-display-flex pc-flexDirection-column pc-gap-4 | `the archive blog link` |
+| substack | pencraft pc-display-flex pc-flexDirection-column pc-gap-4 | `the archive blog link` |
 
 
-### Set up `data/providoers.py`
+### Set up `data/providoers.py` - No longer support for the new version
 
 Create a file named `providers.py` under the `data` folder. If you save the file with a different name, you need to update the path in `main.py` at line 5.
 
@@ -52,10 +69,13 @@ provider_name = {
     ],
 }
 ```
-5. Run docker container
-  
+
+## Run the extractor with Docker container
+
+You can easily run the extractor using the provided Makefile. Execute the following command:
+
 ```bash
-docker compose up
+make start
 ```
 
 ## Deployment
