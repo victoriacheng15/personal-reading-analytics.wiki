@@ -37,39 +37,6 @@ Example of the table:
 | substack | pencraft pc-display-flex pc-flexDirection-column pc-gap-4 | `the archive blog link` |
 | substack | pencraft pc-display-flex pc-flexDirection-column pc-gap-4 | `the archive blog link` |
 
-
-### Set up `data/providoers.py` - No longer support for the new version
-
-Create a file named `providers.py` under the `data` folder. If you save the file with a different name, you need to update the path in `main.py` at line 5.
-
-Single URL:
-
-```py
-provider_name = {
-    "class": "the element that contains article Info",
-    "urls": # url,
-}
-```
-For example:
-
-```py
-freecodecamp = {"class": "post-card", "url": "https://www.freecodecamp.org/news/"}
-```
-
-
-Multiply URLs:
-
-```py
-provider_name = {
-    "class": "the element that contains article Info",
-    "URLs": [
-      "url1",
-      "url2",
-      ......
-    ],
-}
-```
-
 ## Run the extractor with Docker container
 
 You can easily run the extractor using the provided Makefile. Execute the following command:
