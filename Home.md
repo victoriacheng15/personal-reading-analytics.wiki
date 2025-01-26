@@ -3,7 +3,7 @@
 The app is currently capable of extracting articles from:
 - freeCodeCamp
 - Substack
-- GitHub
+- The GitHub Blog
 
 I may expand support to include additional sites.
 
