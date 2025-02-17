@@ -63,15 +63,19 @@ Choose **one** of these methods to run the app:
 ```bash
 # Create and activate virtual environment (recommended)
 python3 -m venv venv
+
 source venv/bin/activate  # Linux/Mac
+
 # venv\Scripts\activate   # Windows
 
 # Install dependencies and run
 pip install -r requirements.txt
+
 python3 main.py
 
 # Alternative using Makefile
 make init
+
 make run
 ```
 
@@ -80,14 +84,14 @@ make run
 ### 2. Docker + Cron Scheduling
 1. **Run with Docker**:
    ```bash
-   make up  # Builds and starts container
+   make up  # Builds and starts the container
    ```
 
 2. **Schedule with cron**:
    ```bash
    crontab -e
    ```
-   Add line for your schedule (example: daily at 9 AM):
+   Add line for your schedule (for example: daily at 9 AM):
    ```bash
    0 9 * * * cd ~/path_to_project/articles-extractor && make up  
    ```
@@ -113,7 +117,6 @@ make run
    - Install dependencies
    - Run `main.py`
    - Clean up resources
-
 ---
 
-**Note**: For Docker/GitHub deployments, ensure your `.env` matches your environment variables.
+**Security Note**: Never commit `credentials.json` or `.env` files!
