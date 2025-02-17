@@ -17,41 +17,29 @@ git clone git@github.com:victoriacheng15/articles-extractor.git
 cd articles-extractor
 ```
 
-### Set up Google APIs
+## Prerequisites
 
-Check out the guide from [Python quickstart by Google](https://developers.google.com/sheets/api/quickstart/python)
+### 1. Set Up Credentials & Environment
+- **Google Sheets API**:  
+   - Follow Google’s [API quickstart guide](https://developers.google.com/sheets/api/quickstart/python) to download `credentials.json`.  
+   - Place `credentials.json` in the project’s root directory.  
 
-### `credentials.json` Setup  
+- **Configure `.env`**:  
+   ```bash
+   cp .env.example .env  # Copy template
+   ```
+   Edit `.env` with:  
+   ```ini
+   SHEET_ID="your_google_sheet_id_here"  # Found in your Sheet’s URL
+   ```
+---
 
-1. **Download credentials**: After enabling the Google Sheets API, download your credentials JSON file from Google Cloud Console.  
-2. **Rename and place**:  
-   - Rename the file to `credentials.json`.  
-   - Move it to the project’s **root directory**.  
-3. **Custom filename?**:  
-   - If you use a different name, update:  
-     - The `get_creds()` function in `utils/sheet.py` to reference your filename.  
-     - The `.gitignore` entry to exclude your custom-named file.   
+### 2. Add Providers to Google Sheet
 
-```py
-# utils/sheet.py
-def get_creds():
-    return os.path.join(os.path.dirname(__file__), "..", "credentials.json") # update the file name
-```
-
-```
-# .gitignore
-# first line
-credentials.json # update the file name
-```
-
-> ⚠️ **Never commit credentials**: Ensure your `.gitignore` file includes `credentials.json` (or your custom name) to avoid exposing secrets. 
-
-### Add Providers to Google Sheet
-
-1. **Create a worksheet**:  
+- **Create a worksheet**:  
    - Name the sheet `providers` (exact spelling, lowercase).
 
-2. **Build your provider list**:  
+- **Build your provider list**:  
    Create a table with these columns:  
    | `name`       | `element` (CSS selector/class) | `url`                          |
    |--------------|-------------------------------|--------------------------------|
@@ -63,10 +51,11 @@ credentials.json # update the file name
 
    **Notes**:  
    - Replace `[your-substack]` with your actual Substack domain.
+---
 
 ## Deployment
 
-Choose **one** of these methods to run the scraper:
+Choose **one** of these methods to run the app:
 
 ---
 
