@@ -66,45 +66,65 @@ credentials.json # update the file name
 
 ## Deployment
 
-You can put the app on the Raspberry Pi or your main machine.
+Choose **one** of these methods to run the scraper:
 
-- Create the bash script `touch articles_extractor.sh`
-- Run `chmod +x articles_extractor.sh`
-- Go to the folder, and type `pwd` to get the folder path
-- Copy the code below to `articles_extractor.sh`
+---
 
+### 1. Manual Local Run
 ```bash
-#!/bin/bash
+# Create and activate virtual environment (recommended)
+python3 -m venv venv
+source venv/bin/activate  # Linux/Mac
+# venv\Scripts\activate   # Windows
 
-cd your_path/articles-extractor
+# Install dependencies and run
+pip install -r requirements.txt
+python3 main.py
 
-docker compose up
-
-# I save the log in Documents folder
-docker logs extractor > log_articles.txt
-
-docker compose down
-```
-The logging is optional, if you do not want the log file:
-
-```bash
-#!/bin/bash
-
-cd your_path/articles-extractor
-
-docker compose up
-
-docker compose down
+# Alternative using Makefile
+make init
+make run
 ```
 
-### Cron Schedule
+---
 
-Use [crontab guru](https://crontab.guru/) to find the time you want it to run.
+### 2. Docker + Cron Scheduling
+1. **Run with Docker**:
+   ```bash
+   make up  # Builds and starts container
+   ```
 
-Let's say you would like to run the app at 9 am every day, the cron looks like `0 9 * * *`
+2. **Schedule with cron**:
+   ```bash
+   crontab -e
+   ```
+   Add line for your schedule (example: daily at 9 AM):
+   ```bash
+   0 9 * * * cd ~/path_to_project/articles-extractor && make up  
+   ```
+   Use [crontab.guru](https://crontab.guru/) to customize timing.
 
-- Type `crontab -e`
-- If it promotes which editor to use, pick `nano` or your choice
-- Scroll down all the way to the bottom
-- Type `0 9 * * * your_path/articles_extractor.sh`
-- `ctrl + o` -> `enter` -> `ctrl + x`
+> Replace `~/path_to_project` with your project’s **absolute path** (use `pwd` in the terminal to confirm).  
+
+---
+
+### 3. GitHub Actions
+1. **Add secrets** in repo settings (`Settings > Secrets and variables > Actions`):
+   - `CREDENTIALS`: Paste **entire content** of your `credentials.json`
+   - `SHEET_ID`: Your Google Sheet ID
+
+2. **Example workflow** (already configured if using repo's `.github/workflows/`):
+   ```yaml
+   on:
+     schedule:
+       - cron: '0 9 * * *'  # Daily at 9 AM UTC
+     workflow_dispatch:     # Manual trigger
+   ```
+   The action will automatically:
+   - Install dependencies
+   - Run `main.py`
+   - Clean up resources
+
+---
+
+**Note**: For Docker/GitHub deployments, ensure your `.env` matches your environment variables.
