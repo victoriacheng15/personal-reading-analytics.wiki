@@ -21,29 +21,48 @@ cd articles-extractor
 
 Check out the guide from [Python quickstart by Google](https://developers.google.com/sheets/api/quickstart/python)
 
-### credentials.json
+### `credentials.json` Setup  
 
-Once you get the Google Sheet API, you must get the credentials from Google, rename the JSON file to `credentials.json`, and move the file to the root directory. If you are to use a different name than `credentials.json`, you would need to update the file name for the `get_creds` function in `utils/sheet.py` 
+1. **Download credentials**: After enabling the Google Sheets API, download your credentials JSON file from Google Cloud Console.  
+2. **Rename and place**:  
+   - Rename the file to `credentials.json`.  
+   - Move it to the project’s **root directory**.  
+3. **Custom filename?**:  
+   - If you use a different name, update:  
+     - The `get_creds()` function in `utils/sheet.py` to reference your filename.  
+     - The `.gitignore` entry to exclude your custom-named file.   
 
-### Add your list of providers in Google Sheet
-
-Create a new worksheet and name the sheet `providers`
-
-Example of the table:
-| name | element | url |
-|-----| ----| ----|
-| freecodecamp | article | https://www.freecodecamp.org/news/|
-| substack | pencraft pc-display-flex pc-flexDirection-column pc-gap-4 | `the archive blog link` |
-| substack | pencraft pc-display-flex pc-flexDirection-column pc-gap-4 | `the archive blog link` |
-| substack | pencraft pc-display-flex pc-flexDirection-column pc-gap-4 | `the archive blog link` |
-
-## Run the extractor with Docker container
-
-You can easily run the extractor using the provided Makefile. Execute the following command:
-
-```bash
-make start
+```py
+# utils/sheet.py
+def get_creds():
+    return os.path.join(os.path.dirname(__file__), "..", "credentials.json") # update the file name
 ```
+
+```
+# .gitignore
+# first line
+credentials.json # update the file name
+```
+
+> ⚠️ **Never commit credentials**: Ensure your `.gitignore` file includes `credentials.json` (or your custom name) to avoid exposing secrets. 
+
+### Add Providers to Google Sheet
+
+1. **Create a worksheet**:  
+   - Name the sheet `providers` (exact spelling, lowercase).
+
+2. **Build your provider list**:  
+   Create a table with these columns:  
+   | `name`       | `element` (CSS selector/class) | `url`                          |
+   |--------------|-------------------------------|--------------------------------|
+   | freecodecamp | article                       | https://www.freecodecamp.org/news/ |
+   | github       | article                       | https://github.blog/category/engineering/ |
+   | substack     | pencraft pc-display-flex pc-flexDirection-column pc-gap-4      | https://[your-substack].substack.com/archive |
+   | substack     | pencraft pc-display-flex pc-flexDirection-column pc-gap-4      | https://[your-substack].substack.com/archive |
+   | substack     | pencraft pc-display-flex pc-flexDirection-column pc-gap-4      | https://[your-substack].substack.com/archive |
+
+   **Notes**:  
+   - Replace `[your-substack]` with your actual Substack domain.
 
 ## Deployment
 
