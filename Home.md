@@ -57,6 +57,9 @@ cd articles-extractor
 
 Choose **one** of these methods to run the app:
 
+> Note: If you are not using GitHub Actions, disable the workflow by navigating to:
+Actions → Daily Extraction Schedule → Click the horizontal three dots (⋮) → Disable workflow.
+
 ---
 
 ### 1. Manual Local Run
