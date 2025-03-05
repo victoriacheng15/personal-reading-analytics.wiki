@@ -4,6 +4,7 @@ The app is currently capable of extracting articles from:
 - freeCodeCamp
 - Substack
 - The GitHub Blog
+- Shopify Engineering Blog
 
 I may expand support to include additional sites.
 
@@ -45,6 +46,7 @@ cd articles-extractor
    |--------------|-------------------------------|--------------------------------|
    | freecodecamp | article                       | https://www.freecodecamp.org/news/ |
    | github       | article                       | https://github.blog/category/engineering/ |
+   | shopify      | article                       | https://shopify.engineering/latest | 
    | substack     | pencraft pc-display-flex pc-flexDirection-column pc-gap-4      | https://[your-substack].substack.com/archive |
    | substack     | pencraft pc-display-flex pc-flexDirection-column pc-gap-4      | https://[your-substack].substack.com/archive |
    | substack     | pencraft pc-display-flex pc-flexDirection-column pc-gap-4      | https://[your-substack].substack.com/archive |
