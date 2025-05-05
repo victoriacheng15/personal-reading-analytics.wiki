@@ -79,7 +79,7 @@ pip install -r requirements.txt
 python3 main.py
 
 # Alternative using Makefile
-make init
+make install
 
 make run
 ```
@@ -89,14 +89,14 @@ make run
 ### 2. Docker + Cron Scheduling
 1. **Run with Docker**:
    ```bash
-   make up  # Builds and starts the container
+   make up && make logs && make down
    ```
 
 2. **Schedule with cron**:
    ```bash
    crontab -e
    ```
-   Add line for your schedule (for example: daily at 9 AM):
+   Add a line for your schedule (for example: daily at 9 AM):
    ```bash
    0 9 * * * cd ~/path_to_project/articles-extractor && make up  
    ```
